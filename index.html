@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pancasila - Dasar Negara Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body, html {
+            min-height: 100%;
+            width: 100%;
+            font-family: "Times New Roman", Times, serif;
+            color: #1e293b;
+        }
+
+        .bg-pancasila {
+            min-height: 100vh;
+            width: 100%;
+            background-image: 
+                linear-gradient(120deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 55%, rgba(255, 255, 255, 0.65) 100%),
+                url('https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= HALAMAN UTAMA WEBSITE ================= */
+        .main-site {
+            display: flex;
+            flex-direction: column;
+            min-height: 125vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(185, 28, 28, 0.14);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+        }
+
+        .brand-logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #b91c1c;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #d97706;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: bold;
+            font-size: 1.05rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .nav-menu a:not(.btn-login-nav):hover {
+            background-color: #d6ecff;
+            color: #0f172a;
+        }
+
+        .btn-login-nav {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            color: #ffffff !important;
+            padding: 8px 22px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+        }
+
+        .btn-login-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(185, 28, 28, 0.35);
+        }
+
+        .user-status {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(185, 28, 28, 0.28);
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.35rem;
+            line-height: 1;
+            font-weight: bold;
+            color: #b91c1c;
+            cursor: pointer;
+        }
+
+        .konten-utama {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 6% 52px;
+            gap: 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .judul-grup {
+            max-width: 640px;
+        }
+
+        .badge-nasional {
+            display: inline-block;
+            background-color: rgba(185, 28, 28, 0.1);
+            color: #b91c1c;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(185, 28, 28, 0.22);
+            margin-bottom: 14px;
+        }
+
+        .teks-pancasila {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #0f172a;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+        .sub-judul {
+            font-size: 1.35rem;
+            font-weight: bold;
+            font-style: italic;
+            color: #b91c1c;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sub-judul::before {
+            content: '';
+            width: 35px;
+            height: 3px;
+            background: linear-gradient(90deg, #b91c1c, #d97706);
+            border-radius: 2px;
+        }
+
+        .deskripsi-pancasila {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 24px 28px;
+            border-radius: 16px;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+            font-size: 1.12rem;
+            line-height: 1.75;
+            color: #1e293b;
+        }
+
+        .deskripsi-pancasila p + p {
+            margin-top: 14px;
+        }
+
+        .garuda-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .garuda-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .gambar-garuda {
+            position: relative;
+            z-index: 1;
+            width: 400px;
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.18));
+            transition: transform 0.35s ease;
+        }
+
+        .gambar-garuda:hover {
+            transform: scale(1.03) translateY(-4px);
+        }
+
+        /* ================= MATERI BAGIAN HOME ================= */
+        .home-materi-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 12px 6% 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .materi-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px 26px;
+            border-top: 4px solid #b91c1c;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        }
+
+        .materi-card h2 {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .materi-card p {
+            font-size: 1.08rem;
+            line-height: 1.72;
+            color: #1e293b;
+        }
+
+        .materi-card p + p {
+            margin-top: 10px;
+        }
+
+        .sila-box {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 28px 30px;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            scroll-margin-top: 90px;
+        }
+
+        .sila-title {
+            font-size: 1.65rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .sila-sub {
+            font-size: 1.08rem;
+            font-style: italic;
+            color: #b91c1c;
+            margin-bottom: 20px;
+        }
+
+        .sila-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sila-item {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-left: 4px solid #d97706;
+            border-radius: 12px;
+            padding: 18px 22px;
+        }
+
+        .sila-item h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 10px;
+        }
+
+        .sila-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            font-size: 1.06rem;
+            line-height: 1.68;
+            color: #1e293b;
+        }
+
+        .sila-grid strong {
+            color: #0f172a;
+        }
+
+        /* ================= BAGIAN ABOUT ================= */
+        .about-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 16px 6% 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .about-header-box {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px 28px;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .about-header-box h2 {
+            font-size: 1.85rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .about-header-box p {
+            font-size: 1.08rem;
+            font-style: italic;
+            color: #b91c1c;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px 26px;
+            border-top: 4px solid #b91c1c;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+            font-size: 1.06rem;
+            line-height: 1.72;
+            color: #1e293b;
+        }
+
+        .about-card h3 {
+            font-size: 1.32rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .about-card p + p {
+            margin-top: 10px;
+        }
+
+        .about-list {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .about-list li + li {
+            margin-top: 8px;
+        }
+
+        .about-penutup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .sejarah-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .sejarah-blok {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-left: 4px solid #d97706;
+            border-radius: 12px;
+            padding: 20px 22px;
+        }
+
+        .sejarah-foto {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            max-height: 360px;
+            object-fit: cover;
+            margin: 0 auto 16px auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+        }
+
+        .sejarah-teks p {
+            font-size: 1.06rem;
+            line-height: 1.72;
+            color: #1e293b;
+        }
+
+        .sejarah-teks p + p {
+            margin-top: 12px;
+        }
+
+        .pasal-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pasal-judul-utama {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px 26px;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        }
+
+        .pasal-judul-utama h3 {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .pasal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .pasal-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px 26px;
+            border-top: 4px solid #b91c1c;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+            font-size: 1.05rem;
+            line-height: 1.72;
+            color: #1e293b;
+        }
+
+        .pasal-card h4 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 10px;
+        }
+
+        .pasal-card.sila-kelima-tengah {
+            grid-column: 1 / -1;
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ================= HALAMAN KUIS 25 SOAL (DI DALAM ABOUT) ================= */
+        .quiz-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 16px 6% 84px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .quiz-header-box {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 26px 30px;
+            border-left: 6px solid #b91c1c;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+        }
+
+        .quiz-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .quiz-header-box h2 {
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .quiz-header-box p {
+            font-size: 1.08rem;
+            font-style: italic;
+            color: #b91c1c;
+        }
+
+        .quiz-badge-no-timer {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .quiz-progress-bar-wrap {
+            margin-top: 18px;
+        }
+
+        .quiz-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .btn-jump-unanswered {
+            background: #ffffff;
+            color: #b91c1c;
+            border: 1.5px solid #b91c1c;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-jump-unanswered:hover {
+            background: #b91c1c;
+            color: #ffffff;
+        }
+
+        .quiz-progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b91c1c, #d97706);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .quiz-warning-box {
+            display: none;
+            background: #fef2f2;
+            border: 2px solid #b91c1c;
+            border-left: 6px solid #b91c1c;
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 24px rgba(185, 28, 28, 0.12);
+        }
+
+        .quiz-warning-box.show {
+            display: block;
+        }
+
+        .quiz-warning-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 6px;
+        }
+
+        .quiz-warning-desc {
+            font-size: 1.04rem;
+            color: #1e293b;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+
+        .quiz-warning-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quiz-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .quiz-question-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 22px 26px;
+            border: 1.5px solid rgba(148, 163, 184, 0.35);
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .quiz-question-card.unanswered-highlight {
+            border-color: #dc2626;
+            background: rgba(254, 242, 242, 0.96);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+        }
+
+        .quiz-q-header {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .quiz-q-num {
+            font-size: 1.12rem;
+            font-weight: bold;
+            color: #b91c1c;
+            flex-shrink: 0;
+        }
+
+        .quiz-q-text {
+            font-size: 1.12rem;
+            font-weight: bold;
+            color: #0f172a;
+            line-height: 1.58;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #1e293b;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .quiz-option-label:hover {
+            border-color: #b91c1c;
+            background: #fff5f5;
+        }
+
+        .quiz-option-label input[type="radio"] {
+            margin-top: 4px;
+            accent-color: #b91c1c;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .quiz-option-label.selected {
+            border-color: #b91c1c;
+            background: #fef2f2;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .quiz-submit-bar {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 22px 26px;
+            border-top: 4px solid #b91c1c;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .quiz-submit-info {
+            font-size: 1.06rem;
+            color: #1e293b;
+        }
+
+        .quiz-submit-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-quiz-submit {
+            padding: 12px 26px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            color: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.08rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(185, 28, 28, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-quiz-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(185, 28, 28, 0.35);
+        }
+
+        .btn-quiz-reset {
+            padding: 12px 20px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #334155;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-quiz-reset:hover {
+            background: #f1f5f9;
+        }
+
+        /* ================= HASIL KUIS ================= */
+        .quiz-result-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px 32px;
+            border: 2px solid #b91c1c;
+            border-top: 6px solid #b91c1c;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+        }
+
+        .quiz-result-card.show {
+            display: block;
+        }
+
+        .result-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .result-heading {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .result-sub {
+            font-size: 1.05rem;
+            color: #475569;
+        }
+
+        .result-score-box {
+            text-align: center;
+            background: #fef2f2;
+            border: 2px solid #b91c1c;
+            border-radius: 16px;
+            padding: 14px 26px;
+            min-width: 150px;
+        }
+
+        .result-score-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #b91c1c;
+            line-height: 1.1;
+        }
+
+        .result-score-label {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #334155;
+            margin-top: 4px;
+        }
+
+        .result-grade-badge {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 1.08rem;
+            font-weight: bold;
+        }
+
+        .grade-kurang {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .grade-cukup {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .grade-baik {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .grade-sangat-baik {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .result-message {
+            margin-top: 14px;
+            font-size: 1.14rem;
+            line-height: 1.72;
+            color: #0f172a;
+            background: #f8fafc;
+            border-left: 4px solid #d97706;
+            padding: 16px 20px;
+            border-radius: 10px;
+        }
+
+        .result-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .result-stat-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px 18px;
+            text-align: center;
+        }
+
+        .result-stat-value {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .result-stat-name {
+            font-size: 0.98rem;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .result-footer-actions {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= BOX PERINGATAN TENGAH ================= */
+        .scroll-lock-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.34);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 85;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .scroll-lock-backdrop.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .scroll-warning-banner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -44%) scale(0.96);
+            width: calc(100% - 32px);
+            max-width: 760px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 2px solid #b91c1c;
+            border-radius: 18px;
+            padding: 20px 24px;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.26);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s ease, opacity 0.28s ease;
+        }
+
+        .scroll-warning-banner.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-warning-text {
+            font-size: 1.12rem;
+            color: #0f172a;
+            line-height: 1.48;
+        }
+
+        .scroll-warning-text strong {
+            color: #b91c1c;
+        }
+
+        .scroll-warning-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-warning-login {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #b91c1c;
+            color: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+        }
+
+        .btn-warning-login:hover {
+            background: #991b1b;
+        }
+
+        .btn-warning-close {
+            padding: 10px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #334155;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-warning-close:hover {
+            background: #f1f5f9;
+        }
+
+        /* ================= HALAMAN AUTH (LOG-IN & CREATE ACCOUNT) ================= */
+        .auth-page {
+            display: none;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            padding: 36px 20px;
+            width: 100%;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 34px 30px;
+            border-radius: 18px;
+            border-top: 5px solid #b91c1c;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+        }
+
+        .auth-welcome {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 24px;
+        }
+
+        .form-field {
+            margin-bottom: 16px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input,
+        .form-field input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1rem;
+            color: #0f172a;
+            background-color: #ffffff;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .input-wrapper input {
+            padding-right: 44px;
+        }
+
+        .input-wrapper input:focus,
+        .form-field input:focus {
+            border-color: #b91c1c;
+            box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .toggle-eye:hover {
+            color: #0f172a;
+            background-color: #f1f5f9;
+        }
+
+        .forgot-row {
+            display: none;
+            justify-content: flex-end;
+            margin-top: -8px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .forgot-link {
+            color: #2563eb;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .forgot-link:hover {
+            opacity: 0.8;
+        }
+
+        .feedback-msg {
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback-error {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .feedback-info {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            color: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(185, 28, 28, 0.28);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 11px 18px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #334155;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .switch-auth-text {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        .signup-link {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ================= RESPONSIF LAPTOP & HP ================= */
+        @media (max-width: 1024px) {
+            .materi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .about-penutup-grid,
+            .pasal-grid,
+            .quiz-options,
+            .result-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pasal-card.sila-kelima-tengah {
+                max-width: 100%;
+            }
+
+            .konten-utama {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 32px 5% 40px;
+                gap: 32px;
+            }
+
+            .sub-judul {
+                justify-content: center;
+            }
+
+            .sub-judul::before {
+                display: none;
+            }
+
+            .deskripsi-pancasila {
+                text-align: left;
+            }
+
+            .teks-pancasila {
+                font-size: 3.1rem;
+            }
+
+            .gambar-garuda {
+                width: 280px;
+            }
+
+            .garuda-wrapper::before {
+                width: 240px;
+                height: 240px;
+            }
+
+            .sila-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 16px 5%;
+            }
+
+            .hamburger-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 8px;
+                margin-top: 14px;
+                padding-top: 14px;
+                border-top: 1px solid rgba(185, 28, 28, 0.16);
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .nav-menu a {
+                text-align: right;
+                padding: 10px 14px;
+                font-size: 1rem;
+            }
+
+            .btn-login-nav {
+                text-align: center !important;
+                border-radius: 10px !important;
+                margin-top: 4px;
+            }
+
+            .user-status {
+                text-align: right;
+                padding: 4px 14px;
+            }
+
+            .scroll-warning-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px 20px;
+                gap: 14px;
+            }
+
+            .scroll-warning-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .teks-pancasila {
+                font-size: 2.35rem;
+                letter-spacing: 2px;
+            }
+
+            .sub-judul {
+                font-size: 1.15rem;
+            }
+
+            .deskripsi-pancasila,
+            .materi-card,
+            .sila-box,
+            .about-card,
+            .pasal-card,
+            .quiz-question-card,
+            .quiz-result-card {
+                padding: 18px 20px;
+                font-size: 1rem;
+            }
+
+            .auth-card {
+                padding: 26px 20px;
+            }
+
+            .auth-welcome {
+                font-size: 1.55rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .extra-section { max-width: 1200px; width: 88%; margin: 36px auto; padding: 34px; background: rgba(255,255,255,.94); border: 1px solid rgba(185,28,28,.16); border-radius: 20px; box-shadow: 0 12px 30px rgba(15,23,42,.08); }
+        .extra-section h2 { color:#991b1b; font-size:2rem; margin-bottom:12px; }
+        .extra-section > p { line-height:1.7; margin-bottom:18px; }
+        .extra-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+        .extra-card { background:#fff7ed; border:1px solid #fed7aa; border-radius:14px; padding:20px; }
+        .extra-card h3 { color:#991b1b; margin-bottom:8px; }
+        .extra-card p, .extra-card li { line-height:1.65; }
+        .creator-name { font-size:1.2rem; font-weight:bold; color:#7f1d1d; }
+        .suggestion-form { display:grid; gap:12px; max-width:650px; }
+        .suggestion-form label { font-weight:bold; }
+        .suggestion-form input, .suggestion-form textarea { width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:9px; font:inherit; }
+        .suggestion-form button { justify-self:start; padding:12px 22px; border:0; border-radius:25px; color:white; background:#991b1b; font-weight:bold; cursor:pointer; }
+        .suggestion-form button:disabled { opacity: 0.65; cursor: not-allowed; }
+        #suggestionFeedback { margin-top: 12px; font-weight: bold; color: #166534; }
+        #suggestionFeedback.error { color: #b91c1c; }
+        @media(max-width:700px) { .extra-section { width:92%; padding:22px 18px; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pancasila">
+        <!-- ================= HALAMAN UTAMA WEBSITE ================= -->
+        <div class="main-site" id="mainSite">
+            <header class="navbar">
+                <div class="brand-logo">
+                    <span class="brand-dot"></span>
+                    INDONESIA
+                </div>
+
+                <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+                    &#9776;
+                </button>
+
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#home-hero">Home</a>
+                    <a href="#about-section">About</a>
+                    <a href="#help-section">Help</a>
+                    <a href="#suggestion-section">Feedback</a>
+                    <a href="#creator-section">Profile</a>
+                    <span class="user-status" id="userStatus"></span>
+                    <a href="#" class="btn-login-nav" id="openLoginBtn">Login</a>
+                </nav>
+            </header>
+
+            <main class="konten-utama" id="home-hero">
+                <div class="judul-grup">
+                    <span class="badge-nasional">Republik Indonesia</span>
+                    <h1 class="teks-pancasila">PANCASILA</h1>
+                    <p class="sub-judul">Dasar Negara dan Ideologi Bangsa Indonesia</p>
+
+                    <div class="deskripsi-pancasila">
+                        <p><strong>Pancasila</strong> adalah dasar negara dan ideologi resmi Indonesia. Kata “Pancasila” berasal dari bahasa Sanskerta yang terdiri dari dua kata, yaitu <em>“panca”</em> yang berarti lima dan <em>“sila”</em> yang berarti prinsip atau dasar. Jadi, Pancasila secara harfiah berarti <strong>“lima prinsip”</strong>.</p>
+                        <p>Pancasila dinyatakan dalam <strong>Piagam Jakarta pada 22 Juni 1945</strong> dan kemudian dijadikan dasar negara Indonesia dalam <strong>Pembukaan UUD 1945</strong>. Pancasila mencerminkan nilai-nilai, prinsip-prinsip, dan tujuan yang menjadi landasan ideologi negara Indonesia.</p>
+                    </div>
+                </div>
+
+                <div class="garuda-wrapper">
+                    <img src="Pict/Garuda pancasila.png" alt="Garuda Pancasila" class="gambar-garuda">
+                </div>
+            </main>
+
+            <section class="home-materi-section" id="home-materi">
+                <div class="materi-grid">
+                    <article class="materi-card">
+                        <h2>Asal Kata Pancasila</h2>
+                        <p>Kata <strong>Pancasila</strong> berasal dari bahasa Sanskerta, yaitu <em>panca</em> (lima) dan <em>sila</em> (prinsip, asas, atau aturan perilaku).</p>
+                        <p>Istilah ini juga dikenal dalam khazanah pustaka lama Nusantara sebelum ditetapkan sebagai nama lima prinsip dasar negara Indonesia.</p>
+                    </article>
+
+                    <article class="materi-card">
+                        <h2>Landasan Dasar &amp; Ideologi</h2>
+                        <p>Sebagai <strong>dasar negara</strong>, Pancasila menjadi sumber dari segala sumber hukum dan pedoman penyelenggaraan negara Indonesia.</p>
+                        <p>Sebagai <strong>ideologi negara</strong>, Pancasila memuat nilai-nilai luhur, cita-cita, dan arah bersama dalam kehidupan berbangsa dan bernegara.</p>
+                    </article>
+
+                    <article class="materi-card">
+                        <h2>Pandangan Hidup Bangsa</h2>
+                        <p>Sebagai <strong>pandangan hidup bangsa</strong>, Pancasila menjadi pegangan moral dan sikap sehari-hari masyarakat Indonesia.</p>
+                        <p>Nilai-nilainya menuntun warga negara untuk hidup rukun, saling menghargai, dan menyelesaikan masalah secara musyawarah.</p>
+                    </article>
+                </div>
+
+                <div class="sila-box" id="home-sila">
+                    <h2 class="sila-title">Lima Sila Pancasila: Makna &amp; Penerapannya</h2>
+                    <p class="sila-sub">Makna setiap sila serta contoh penerapan dalam kehidupan sehari-hari</p>
+
+                    <div class="sila-list">
+                        <div class="sila-item">
+                            <h3>1. Ketuhanan Yang Maha Esa</h3>
+                            <div class="sila-grid">
+                                <p><strong>Makna:</strong> Pengakuan adanya Tuhan Yang Maha Esa serta kebebasan beribadah sesuai agama dan kepercayaan masing-masing dengan saling menghormati.</p>
+                                <p><strong>Contoh Penerapan:</strong> Menjalankan ibadah sesuai keyakinan, menghormati teman yang sedang beribadah, dan menjaga kerukunan antarumat beragama.</p>
+                            </div>
+                        </div>
+
+                        <div class="sila-item">
+                            <h3>2. Kemanusiaan yang Adil dan Beradab</h3>
+                            <div class="sila-grid">
+                                <p><strong>Makna:</strong> Menjunjung tinggi harkat dan martabat manusia, persamaan hak dan kewajiban, serta sikap saling menyayangi dan adil.</p>
+                                <p><strong>Contoh Penerapan:</strong> Membantu sesama yang kesulitan, bersikap sopan dan tidak semena-mena, serta peduli terhadap orang lain.</p>
+                            </div>
+                        </div>
+
+                        <div class="sila-item">
+                            <h3>3. Persatuan Indonesia</h3>
+                            <div class="sila-grid">
+                                <p><strong>Makna:</strong> Mengutamakan persatuan, kesatuan, dan kepentingan bangsa serta negara di atas kepentingan pribadi atau golongan.</p>
+                                <p><strong>Contoh Penerapan:</strong> Bekerja sama dalam tugas kelompok tanpa membeda-bedakan latar belakang dan menjaga persatuan di lingkungan sekitar.</p>
+                            </div>
+                        </div>
+
+                        <div class="sila-item">
+                            <h3>4. Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</h3>
+                            <div class="sila-grid">
+                                <p><strong>Makna:</strong> Mengutamakan musyawarah untuk mufakat dalam mengambil keputusan bersama serta menghargai pendapat orang lain.</p>
+                                <p><strong>Contoh Penerapan:</strong> Berdiskusi saat mengambil keputusan kelompok, menghargai pendapat teman, dan melaksanakan hasil musyawarah bersama.</p>
+                            </div>
+                        </div>
+
+                        <div class="sila-item">
+                            <h3>5. Keadilan Sosial bagi Seluruh Rakyat Indonesia</h3>
+                            <div class="sila-grid">
+                                <p><strong>Makna:</strong> Mewujudkan keadilan dan kesejahteraan secara merata, mengembangkan sikap gotong royong, serta tidak bersikap boros.</p>
+                                <p><strong>Contoh Penerapan:</strong> Bersikap adil kepada semua orang, bergotong royong, dan menggunakan fasilitas bersama dengan penuh tanggung jawab.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= BAGIAN ABOUT ================= -->
+            <section class="about-section" id="about-section">
+                <div class="about-header-box">
+                    <h2>Tentang Pancasila</h2>
+                    <p>Sejarah lahirnya Pancasila, landasan hukum, tokoh perumusan, serta tujuan dan kesimpulan website</p>
+                </div>
+
+                <article class="about-card">
+                    <h3>Sejarah Lahirnya Pancasila</h3>
+                    <div class="sejarah-list">
+                        <div class="sejarah-blok">
+                            <img src="Pict/01.jpg" alt="Foto Sejarah Lahirnya Pancasila Bagian 1" class="sejarah-foto">
+                            <div class="sejarah-teks">
+                                <p>Pancasila merupakan dasar negara Republik Indonesia yang lahir melalui proses sejarah panjang dan melibatkan berbagai tokoh bangsa. Sebelum Indonesia merdeka, para tokoh perjuangan menyadari bahwa negara yang akan dibentuk membutuhkan dasar negara sebagai pedoman dalam menjalankan pemerintahan dan kehidupan bermasyarakat. Dasar negara tersebut diharapkan mampu mempersatukan seluruh rakyat Indonesia yang memiliki keberagaman suku, agama, budaya, bahasa, dan adat istiadat. Oleh karena itu, perumusan dasar negara menjadi salah satu hal penting dalam persiapan kemerdekaan Indonesia.</p>
+                                <p>Pada tanggal 29 April 1945, pemerintah pendudukan Jepang membentuk Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (BPUPKI) atau Dokuritsu Junbi Chōsakai. Badan ini bertugas menyelidiki dan mempersiapkan berbagai hal yang berkaitan dengan kemerdekaan Indonesia. BPUPKI diketuai oleh Dr. K.R.T. Radjiman Wedyodiningrat. Salah satu agenda penting dalam badan tersebut adalah membahas dan merumuskan dasar negara Indonesia yang akan menjadi landasan bagi negara setelah merdeka.</p>
+                                <p>Sidang pertama BPUPKI dilaksanakan pada tanggal 29 Mei sampai 1 Juni 1945 dengan agenda utama membahas dasar negara Indonesia. Dalam sidang tersebut, beberapa tokoh menyampaikan gagasan dan pemikirannya mengenai dasar negara. Pada tanggal 29 Mei 1945, Mohammad Yamin menyampaikan gagasan mengenai lima asas, yaitu Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat. Selanjutnya, pada tanggal 31 Mei 1945, Soepomo menyampaikan pemikiran mengenai negara yang berlandaskan persatuan, kekeluargaan, keseimbangan lahir dan batin, musyawarah, serta keadilan rakyat.</p>
+                                <p>Puncak pembahasan sidang pertama BPUPKI terjadi pada tanggal 1 Juni 1945 ketika Ir. Soekarno menyampaikan pidato mengenai dasar negara Indonesia merdeka. Dalam pidatonya, Soekarno mengusulkan lima prinsip dasar negara yang terdiri atas Kebangsaan Indonesia, Internasionalisme atau Peri Kemanusiaan, Mufakat atau Demokrasi, Kesejahteraan Sosial, dan Ketuhanan yang Berkebudayaan. Soekarno kemudian memperkenalkan istilah Pancasila untuk menyebut kelima prinsip tersebut. Tanggal 1 Juni 1945 selanjutnya ditetapkan sebagai Hari Lahir Pancasila karena menjadi momentum penyampaian istilah dan gagasan Pancasila sebagai dasar negara Indonesia.</p>
+                            </div>
+                        </div>
+
+                        <div class="sejarah-blok">
+                            <img src="Pict/02.jpg" alt="Foto Sejarah Lahirnya Pancasila Bagian 2" class="sejarah-foto">
+                            <div class="sejarah-teks">
+                                <p>Setelah sidang pertama BPUPKI, pembahasan mengenai dasar negara masih terus dilanjutkan. Untuk menyusun rumusan dasar negara yang dapat diterima oleh berbagai golongan, dibentuklah Panitia Sembilan yang diketuai oleh Ir. Soekarno. Panitia ini terdiri atas sembilan tokoh, yaitu Ir. Soekarno, Mohammad Hatta, Mohammad Yamin, Achmad Soebardjo, A.A. Maramis, Abdul Kahar Muzakir, Wahid Hasyim, Agus Salim, dan Abikusno Tjokrosujoso. Para tokoh tersebut melakukan pembahasan dan musyawarah untuk menyatukan berbagai pemikiran mengenai dasar negara Indonesia.</p>
+                                <p>Pada tanggal 22 Juni 1945, Panitia Sembilan berhasil mencapai kesepakatan mengenai rumusan dasar negara yang kemudian dikenal dengan nama Piagam Jakarta atau Jakarta Charter. Dokumen tersebut menjadi salah satu tahapan penting dalam proses perumusan Pembukaan Undang-Undang Dasar 1945. Rumusan dasar negara dalam Piagam Jakarta terdiri atas lima prinsip, dengan sila pertama berbunyi Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya. Rumusan tersebut kemudian mengalami perubahan melalui kesepakatan para tokoh bangsa sebelum ditetapkan sebagai rumusan Pancasila yang berlaku hingga sekarang.</p>
+                            </div>
+                        </div>
+
+                        <div class="sejarah-blok">
+                            <img src="Pict/04.jpg" alt="Foto Sejarah Lahirnya Pancasila Bagian 3" class="sejarah-foto">
+                            <div class="sejarah-teks">
+                                <p>Pada tanggal 17 Agustus 1945, Ir. Soekarno didampingi oleh Drs. Mohammad Hatta membacakan Proklamasi Kemerdekaan Indonesia. Peristiwa tersebut menjadi tanda bahwa Indonesia telah menyatakan kemerdekaannya sebagai negara yang merdeka dan berdaulat. Setelah proklamasi kemerdekaan, para tokoh bangsa melanjutkan persiapan pembentukan pemerintahan dan konstitusi negara agar Indonesia memiliki landasan yang jelas dalam menjalankan kehidupan berbangsa dan bernegara. Pada tanggal 18 Agustus 1945, Panitia Persiapan Kemerdekaan Indonesia (PPKI) melaksanakan sidang pertama yang menghasilkan keputusan penting bagi negara Indonesia, salah satunya adalah mengesahkan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945. Dalam Pembukaan UUD 1945 alinea keempat tercantum rumusan Pancasila yang terdiri atas Ketuhanan Yang Maha Esa, Kemanusiaan yang Adil dan Beradab, Persatuan Indonesia, Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan, serta Keadilan Sosial bagi Seluruh Rakyat Indonesia. Salah satu perubahan penting dalam proses tersebut adalah penyesuaian rumusan sila pertama dari Piagam Jakarta menjadi Ketuhanan Yang Maha Esa sebagai bagian dari kesepakatan untuk menjaga persatuan bangsa.</p>
+                                <p>Dengan disahkannya UUD 1945 pada tanggal 18 Agustus 1945, rumusan Pancasila resmi tercantum dalam Pembukaan UUD 1945 dan menjadi dasar negara Republik Indonesia. Sejarah lahirnya Pancasila menunjukkan bahwa dasar negara Indonesia terbentuk melalui proses pemikiran, musyawarah, kerja sama, dan kesepakatan para pendiri bangsa. Oleh karena itu, sebagai generasi penerus bangsa, kita perlu memahami sejarah tersebut serta menerapkan nilai-nilai Pancasila dalam kehidupan sehari-hari demi menjaga persatuan, kesatuan, dan keutuhan Negara Kesatuan Republik Indonesia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="pasal-wrapper">
+                    <div class="pasal-judul-utama">
+                        <h3>PASAL-PASAL UUD 1945 YANG BERKAITAN DENGAN PANCASILA</h3>
+                    </div>
+                    <div class="pasal-grid">
+                        <article class="pasal-card">
+                            <h4>1. Sila Pertama: Ketuhanan Yang Maha Esa</h4>
+                            <p>Sila pertama mengandung nilai ketuhanan, kepercayaan kepada Tuhan Yang Maha Esa, serta kebebasan setiap warga negara untuk memeluk agama dan menjalankan ibadah sesuai dengan keyakinannya. Nilai tersebut tercermin dalam beberapa ketentuan UUD 1945, yaitu:</p>
+                            <ul class="about-list">
+                                <li><strong>Pasal 28E ayat (1):</strong> "Setiap orang bebas memeluk agama dan beribadat menurut agamanya, memilih pendidikan dan pengajaran, memilih pekerjaan, memilih kewarganegaraan, memilih tempat tinggal di wilayah negara dan meninggalkannya, serta berhak kembali."</li>
+                                <li><strong>Pasal 29 ayat (1):</strong> "Negara berdasar atas Ketuhanan Yang Maha Esa."</li>
+                                <li><strong>Pasal 29 ayat (2):</strong> "Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu."</li>
+                            </ul>
+                        </article>
+
+                        <article class="pasal-card">
+                            <h4>2. Sila Kedua: Kemanusiaan yang Adil dan Beradab</h4>
+                            <p>Sila kedua mengandung nilai kemanusiaan, persamaan derajat, penghormatan terhadap hak asasi manusia, serta perlakuan yang adil terhadap setiap individu. Nilai tersebut tercermin dalam beberapa ketentuan UUD 1945, yaitu:</p>
+                            <ul class="about-list">
+                                <li><strong>Pasal 27 ayat (1):</strong> "Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya."</li>
+                                <li><strong>Pasal 28A:</strong> "Setiap orang berhak untuk hidup serta berhak mempertahankan hidup dan kehidupannya."</li>
+                                <li><strong>Pasal 28D ayat (1):</strong> "Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum."</li>
+                            </ul>
+                        </article>
+
+                        <article class="pasal-card">
+                            <h4>3. Sila Ketiga: Persatuan Indonesia</h4>
+                            <p>Sila ketiga mengandung nilai persatuan, cinta tanah air, nasionalisme, serta semangat menjaga keutuhan Negara Kesatuan Republik Indonesia. Nilai persatuan tercermin dalam ketentuan UUD 1945 yang menegaskan bentuk negara Indonesia dan tanggung jawab warga negara dalam menjaga keutuhan bangsa.</p>
+                            <ul class="about-list">
+                                <li><strong>Pasal 1 ayat (1):</strong> "Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik."</li>
+                                <li><strong>Pasal 25A:</strong> "Negara Kesatuan Republik Indonesia adalah sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang."</li>
+                                <li><strong>Pasal 27 ayat (3):</strong> "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."</li>
+                                <li><strong>Pasal 32 ayat (1):</strong> "Negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya."</li>
+                            </ul>
+                        </article>
+
+                        <article class="pasal-card">
+                            <h4>4. Sila Keempat: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</h4>
+                            <p>Sila keempat mengandung nilai demokrasi, musyawarah, kebijaksanaan, dan penghormatan terhadap hak masyarakat dalam menyampaikan pendapat. Setiap keputusan yang berkaitan dengan kepentingan bersama hendaknya dilakukan dengan mengutamakan musyawarah dan perwakilan rakyat. Nilai tersebut tercermin dalam beberapa ketentuan UUD 1945, yaitu:</p>
+                            <ul class="about-list">
+                                <li><strong>Pasal 1 ayat (2):</strong> "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar."</li>
+                                <li><strong>Pasal 2 ayat (1):</strong> "Majelis Permusyawaratan Rakyat terdiri atas anggota Dewan Perwakilan Rakyat dan anggota Dewan Perwakilan Daerah yang dipilih melalui pemilihan umum dan diatur lebih lanjut dengan undang-undang."</li>
+                                <li><strong>Pasal 22E ayat (1):</strong> "Pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali."</li>
+                                <li><strong>Pasal 28E ayat (3):</strong> "Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat."</li>
+                            </ul>
+                        </article>
+
+                        <article class="pasal-card sila-kelima-tengah">
+                            <h4>5. Sila Kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia</h4>
+                            <p>Sila kelima mengandung nilai keadilan, kesejahteraan, pemerataan kesempatan, dan perlindungan sosial bagi seluruh rakyat Indonesia. Setiap warga negara berhak mendapatkan kesempatan yang adil dalam bidang ekonomi, pendidikan, pekerjaan, dan kehidupan sosial. Nilai tersebut tercermin dalam beberapa ketentuan UUD 1945, yaitu:</p>
+                            <ul class="about-list">
+                                <li><strong>Pasal 27 ayat (2):</strong> "Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan."</li>
+                                <li><strong>Pasal 28H ayat (1):</strong> "Setiap orang berhak hidup sejahtera lahir dan batin, bertempat tinggal, dan mendapatkan lingkungan hidup yang baik dan sehat serta berhak memperoleh pelayanan kesehatan."</li>
+                                <li><strong>Pasal 31 ayat (1):</strong> "Setiap warga negara berhak mendapat pendidikan."</li>
+                                <li><strong>Pasal 33 ayat (1):</strong> "Perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan."</li>
+                                <li><strong>Pasal 34 ayat (1):</strong> "Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara."</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+
+                <article class="about-card">
+                    <h3>Landasan Hukum Pancasila</h3>
+                    <p>Kedudukan Pancasila sebagai dasar negara dan sumber tertib hukum Indonesia memiliki pijakan yuridis konstitusional, antara lain:</p>
+                    <ul class="about-list">
+                        <li><strong>Pembukaan UUD 1945 (alinea keempat):</strong> memuat rumusan lima sila Pancasila sebagai dasar negara Republik Indonesia.</li>
+                        <li><strong>Dekrit Presiden 5 Juli 1959:</strong> menegaskan pemberlakuan kembali UUD 1945 yang di dalamnya terkandung jiwa dan rumusan Pancasila.</li>
+                        <li><strong>Ketetapan MPR &amp; Peraturan Perundang-undangan:</strong> menegaskan Pancasila sebagai sumber dari segala sumber hukum negara (antara lain UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan beserta perubahannya).</li>
+                    </ul>
+                </article>
+
+                <article class="about-card">
+                    <h3>Tokoh Perumusan Pancasila</h3>
+                    <p>Perumusan Pancasila tidak lepas dari gagasan dan kerja sama para tokoh pendiri bangsa (<em>founding fathers</em>), di antaranya:</p>
+                    <ul class="about-list">
+                        <li><strong>Ir. Soekarno:</strong> menyampaikan gagasan dasar negara pada sidang BPUPKI tanggal 1 Juni 1945 dan mengusulkan nama <em>"Pancasila"</em>.</li>
+                        <li><strong>Mr. Mohammad Yamin:</strong> menyampaikan usulan asas dan dasar negara Indonesia merdeka pada sidang BPUPKI tanggal 29 Mei 1945.</li>
+                        <li><strong>Prof. Dr. Soepomo:</strong> menguraikan konsep dasar negara persatuan/integralistik pada sidang BPUPKI tanggal 31 Mei 1945.</li>
+                        <li><strong>Anggota Panitia Sembilan:</strong> Ir. Soekarno, Drs. Mohammad Hatta, Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdoel Kahar Moezakir, H. Agus Salim, Mr. Achmad Soebardjo, K.H. Wahid Hasjim, dan Mr. Muhammad Yamin yang merumuskan <em>Piagam Jakarta</em>.</li>
+                    </ul>
+                </article>
+
+                <div class="about-penutup-grid">
+                    <article class="about-card">
+                        <h3>Tujuan Membuat Website</h3>
+                        <p>Website ini dibuat sebagai media pembelajaran digital yang interaktif dan mudah dipahami untuk memperkenalkan Pancasila secara menyeluruh—mulai dari pengertian, makna tiap sila, penerapan sehari-hari, hingga sejarah dan landasan hukumnya—serta dilengkapi fitur kuis untuk menguji pemahaman pengguna setelah login.</p>
+                    </article>
+
+                    <article class="about-card">
+                        <h3>Kesimpulan</h3>
+                        <p>Pancasila merupakan fondasi utama kehidupan bermasyarakat, berbangsa, dan bernegara di Indonesia. Memahami sejarah, landasan hukum, serta nilai-nilai yang dirumuskan para tokoh bangsa membantu kita mengamalkan Pancasila dalam kehidupan sehari-hari demi menjaga persatuan dan keadilan bersama.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ================= HALAMAN KUIS 25 SOAL (DI DALAM ABOUT) ================= -->
+            <section class="quiz-section" id="quiz-section">
+                <div class="quiz-header-box">
+                    <div class="quiz-header-top">
+                        <div>
+                            <h2>Kuis Pemahaman Pancasila (25 Soal)</h2>
+                            <p>Jawab seluruh soal pilihan ganda berikut untuk melihat hasil dan tingkat pemahamanmu</p>
+                        </div>
+                        <span class="quiz-badge-no-timer">Tanpa Durasi Waktu</span>
+                    </div>
+
+                    <div class="quiz-progress-bar-wrap">
+                        <div class="quiz-progress-meta">
+                            <span id="quizProgressText">Terjawab: 0 / 25 soal</span>
+                            <button type="button" class="btn-jump-unanswered" id="jumpUnansweredTopBtn">
+                                Ke Soal Belum Dijawab
+                            </button>
+                        </div>
+                        <div class="quiz-progress-track">
+                            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peringatan jika ada soal belum dikerjakan -->
+                <div class="quiz-warning-box" id="quizWarningBox" role="alert">
+                    <div class="quiz-warning-title" id="quizWarningTitle">Peringatan: Masih Ada Soal yang Belum Dikerjakan!</div>
+                    <p class="quiz-warning-desc" id="quizWarningDesc"></p>
+                    <div class="quiz-warning-actions">
+                        <button type="button" class="btn-quiz-submit" id="goToFirstUnansweredBtn">
+                            Lengkapi Soal yang Kosong
+                        </button>
+                        <button type="button" class="btn-quiz-reset" id="forceSubmitQuizBtn">
+                            Tetap Kumpulkan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Hasil Kuis -->
+                <div class="quiz-result-card" id="quizResultCard">
+                    <div class="result-top-row">
+                        <div>
+                            <h3 class="result-heading">Hasil Kuis Pancasila</h3>
+                            <p class="result-sub" id="resultMetaText">Hasil penilaian otomatis dari 25 soal</p>
+                            <span class="result-grade-badge" id="resultGradeBadge"></span>
+                        </div>
+                        <div class="result-score-box">
+                            <div class="result-score-number" id="resultScoreNumber">0</div>
+                            <div class="result-score-label">NILAI AKHIR (0–100)</div>
+                        </div>
+                    </div>
+
+                    <p class="result-message" id="resultMessage"></p>
+
+                    <div class="result-stats-grid">
+                        <div class="result-stat-item">
+                            <div class="result-stat-value" id="resultCorrectCount">0</div>
+                            <div class="result-stat-name">Jawaban Benar</div>
+                        </div>
+                        <div class="result-stat-item">
+                            <div class="result-stat-value" id="resultWrongCount">0</div>
+                            <div class="result-stat-name">Jawaban Salah</div>
+                        </div>
+                        <div class="result-stat-item">
+                            <div class="result-stat-value" id="resultUnansweredCount">0</div>
+                            <div class="result-stat-name">Belum Dijawab</div>
+                        </div>
+                    </div>
+
+                    <div class="result-footer-actions">
+                        <button type="button" class="btn-quiz-submit" id="retakeQuizBtn">Kerjakan Ulang Kuis</button>
+                        <button type="button" class="btn-quiz-reset" id="backToTopQuizBtn">Kembali ke Atas Kuis</button>
+                    </div>
+                </div>
+
+                <!-- Daftar 25 Soal -->
+                <form id="quizForm">
+                    <div class="quiz-list" id="quizList"></div>
+
+                    <div class="quiz-submit-bar">
+                        <div class="quiz-submit-info" id="quizSubmitSummary">
+                            Pastikan semua dari <strong>25 soal</strong> sudah terisi sebelum mengumpulkan.
+                        </div>
+                        <div class="quiz-submit-actions">
+                            <button type="button" class="btn-quiz-reset" id="resetQuizBtn">Reset Jawaban</button>
+                            <button type="submit" class="btn-quiz-submit" id="submitQuizBtn">Kumpulkan Kuis</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <section class="extra-section" id="help-section">
+                <h2>Pusat Bantuan</h2>
+                <p>Gunakan panduan berikut untuk menjelajahi website pembelajaran Pancasila.</p>
+                <div class="extra-grid">
+                    <article class="extra-card"><h3>1. Membaca Materi</h3><p>Pilih menu Home atau About untuk mempelajari pengertian, sejarah, dan nilai-nilai Pancasila.</p></article>
+                    <article class="extra-card"><h3>2. Login dan Akun</h3><p>Tekan Login untuk masuk. Jika belum memiliki akun, pilih Sign up/Create Account dan isi data yang diminta.</p></article>
+                    <article class="extra-card"><h3>3. Mengerjakan Kuis</h3><p>Login terlebih dahulu, jawab 25 soal pilihan ganda, lalu tekan Kumpulkan Kuis untuk melihat hasil.</p></article>
+                    <article class="extra-card"><h3>4. Mengulang Kuis</h3><p>Gunakan tombol Kerjakan Ulang Kuis untuk mencoba kembali.</p></article>
+                </div>
+            </section>
+            <section class="extra-section" id="suggestion-section">
+                <h2>Kritik dan Saran</h2>
+                <p>Masukan Anda membantu pengembangan website ini. Isi formulir berikut untuk mengirim notifikasi ke Gmail <strong>zestrianisiahaanpplg2@gmail.com</strong> (dan diteruskan ke <strong>gleniabolpaa@gmail.com</strong> bila forwarding aktif).</p>
+                <form class="suggestion-form" id="suggestionForm" method="POST">
+                    <div>
+                        <label for="suggestionName">Nama</label>
+                        <input type="text" id="suggestionName" name="Nama" placeholder="Masukkan nama" required>
+                    </div>
+                    <div>
+                        <label for="suggestionMessage">Kritik atau saran</label>
+                        <textarea id="suggestionMessage" name="Kritik_atau_Saran" rows="5" placeholder="Tuliskan kritik atau saran..." required></textarea>
+                    </div>
+                    <button type="submit" id="suggestionSubmitBtn">Kirim Saran</button>
+                </form>
+                <p id="suggestionFeedback" role="status" aria-live="polite"></p>
+            </section>
+            <section class="extra-section" id="creator-section">
+                <h2>Profil Pembuat</h2>
+                <p>Website Mata Kuliah Pancasila dibuat sebagai proyek pembelajaran oleh:</p>
+                <div class="extra-grid">
+                    <article class="extra-card"><h3>Anggota 1</h3><p class="creator-name">Glenia Bolpa</p><p>NIM: 2605181047</p></article>
+                    <article class="extra-card"><h3>Anggota 2</h3><p class="creator-name">Zestriani Zefanya Zein Siahaan</p><p>NIM: 2605181012</p></article>
+                </div>
+                <p style="margin-top:18px"><strong>Kelas:</strong> TRPL 1B<br><strong>Program Studi:</strong> Teknologi Rekayasa Perangkat Lunak<br><strong>Institusi:</strong> Politeknik Negeri Medan</p>
+            </section>
+        </div>
+
+        <!-- ================= BACKDROP & BOX PERINGATAN TENGAH ================= -->
+        <div class="scroll-lock-backdrop" id="scrollLockBackdrop"></div>
+
+        <div class="scroll-warning-banner" id="scrollWarningBanner" role="alert" aria-modal="true">
+            <p class="scroll-warning-text">
+                <strong>Peringatan:</strong> Anda belum login. Silakan login terlebih dahulu untuk menjawab atau mengumpulkan kuis.
+            </p>
+            <div class="scroll-warning-actions">
+                <button type="button" class="btn-warning-login" id="warningLoginBtn">Login</button>
+                <button type="button" class="btn-warning-close" id="warningCloseBtn">Tutup</button>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN LOG-IN ================= -->
+        <section class="auth-page" id="loginPage">
+            <div class="auth-card">
+                <h1 class="auth-welcome">Selamat Datang</h1>
+                <p class="auth-subtitle">Silahkan Log - In</p>
+
+                <form id="loginForm">
+                    <div class="form-field">
+                        <label for="loginUsername">username :</label>
+                        <input type="text" id="loginUsername" placeholder="masukkan username" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loginPassword">password :</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="********" required>
+                            <button type="button" class="toggle-eye" id="toggleLoginEye" aria-label="Tampilkan atau sembunyikan password">
+                                <svg id="loginEyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="forgot-row" id="forgotRow">
+                        <a class="forgot-link" id="forgotLink">forgot</a>&nbsp;your password?
+                    </div>
+
+                    <div class="feedback-msg feedback-error" id="loginError">
+                        Password salah atau username belum terdaftar. Silakan periksa kembali atau klik <strong>Sign up</strong>.
+                    </div>
+
+                    <div class="feedback-msg feedback-info" id="loginInfo"></div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn-primary">login</button>
+                        <button type="button" class="btn-secondary" id="cancelLoginBtn">cancel</button>
+                    </div>
+                </form>
+
+                <p class="switch-auth-text">
+                    No account? <span class="signup-link" id="goToSignup">Sign up</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN CREATE ACCOUNT ================= -->
+        <section class="auth-page" id="signupPage">
+            <div class="auth-card">
+                <h1 class="auth-welcome">Selamat Datang</h1>
+                <p class="auth-subtitle">Create Account</p>
+
+                <form id="signupForm">
+                    <div class="form-field">
+                        <label for="signupName">nama lengkap :</label>
+                        <input type="text" id="signupName" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupUsername">username :</label>
+                        <input type="text" id="signupUsername" placeholder="buat username" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupPassword">password :</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="signupPassword" placeholder="********" required>
+                            <button type="button" class="toggle-eye" id="toggleSignupEye" aria-label="Tampilkan atau sembunyikan password">
+                                <svg id="signupEyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="feedback-msg feedback-info" id="signupSuccess"></div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn-primary">Create Account</button>
+                        <button type="button" class="btn-secondary" id="backToLoginBtn">Kembali ke Log - In</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const STORAGE_USERS_KEY = 'pancasila_accounts_v1';
+        const STORAGE_SESSION_KEY = 'pancasila_session_v1';
+
+        const mainSite = document.getElementById('mainSite');
+        const loginPage = document.getElementById('loginPage');
+        const signupPage = document.getElementById('signupPage');
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        const openLoginBtn = document.getElementById('openLoginBtn');
+        const cancelLoginBtn = document.getElementById('cancelLoginBtn');
+        const goToSignup = document.getElementById('goToSignup');
+        const backToLoginBtn = document.getElementById('backToLoginBtn');
+
+        const scrollLockBackdrop = document.getElementById('scrollLockBackdrop');
+        const scrollWarningBanner = document.getElementById('scrollWarningBanner');
+        const warningLoginBtn = document.getElementById('warningLoginBtn');
+        const warningCloseBtn = document.getElementById('warningCloseBtn');
+
+        const loginForm = document.getElementById('loginForm');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginError = document.getElementById('loginError');
+        const loginInfo = document.getElementById('loginInfo');
+        const forgotRow = document.getElementById('forgotRow');
+        const forgotLink = document.getElementById('forgotLink');
+
+        const signupForm = document.getElementById('signupForm');
+        const signupName = document.getElementById('signupName');
+        const signupUsername = document.getElementById('signupUsername');
+        const signupPassword = document.getElementById('signupPassword');
+        const signupSuccess = document.getElementById('signupSuccess');
+
+        const userStatus = document.getElementById('userStatus');
+
+        function loadAccounts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_USERS_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (err) {
+                return {};
+            }
+        }
+
+        function saveAccounts(accounts) {
+            try {
+                localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(accounts));
+            } catch (err) {
+                // Abaikan jika storage penuh atau diblokir
+            }
+        }
+
+        function clearSession() {
+            try {
+                localStorage.removeItem(STORAGE_SESSION_KEY);
+                sessionStorage.removeItem(STORAGE_SESSION_KEY);
+            } catch (err) {
+                // Abaikan jika storage diblokir
+            }
+        }
+
+        const akunTerdaftar = loadAccounts();
+        clearSession();
+        let currentUser = null;
+        let activeView = 'main';
+        let pendingQuizTargetId = null;
+
+        function applyAuthUI() {
+            if (currentUser) {
+                userStatus.textContent = `Halo, ${currentUser.username}`;
+                openLoginBtn.textContent = 'Logout';
+            } else {
+                userStatus.textContent = '';
+                openLoginBtn.textContent = 'Login';
+            }
+        }
+
+        function showScrollWarning(targetId) {
+            if (targetId) {
+                pendingQuizTargetId = targetId;
+            }
+            scrollLockBackdrop.classList.add('show');
+            scrollWarningBanner.classList.add('show');
+        }
+
+        function hideScrollWarning() {
+            scrollLockBackdrop.classList.remove('show');
+            scrollWarningBanner.classList.remove('show');
+        }
+
+        function closeMobileMenu() {
+            navMenu.classList.remove('open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+            hamburgerBtn.innerHTML = '&#9776;';
+        }
+
+        hamburgerBtn.addEventListener('click', function() {
+            const isOpen = navMenu.classList.toggle('open');
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+            hamburgerBtn.innerHTML = isOpen ? '&times;' : '&#9776;';
+        });
+
+        navMenu.querySelectorAll('a:not(#openLoginBtn)').forEach(function(link) {
+            link.addEventListener('click', function() {
+                closeMobileMenu();
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+
+        warningLoginBtn.addEventListener('click', function() {
+            hideScrollWarning();
+            closeMobileMenu();
+            resetLoginMessages();
+            showView('login');
+        });
+
+        warningCloseBtn.addEventListener('click', function() {
+            pendingQuizTargetId = null;
+            hideScrollWarning();
+        });
+
+        scrollLockBackdrop.addEventListener('click', function() {
+            pendingQuizTargetId = null;
+            hideScrollWarning();
+        });
+
+        function setEyeIcon(iconEl, isVisible) {
+            if (isVisible) {
+                iconEl.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+            } else {
+                iconEl.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                `;
+            }
+        }
+
+        document.getElementById('toggleLoginEye').addEventListener('click', function() {
+            const isPassword = loginPassword.type === 'password';
+            loginPassword.type = isPassword ? 'text' : 'password';
+            setEyeIcon(document.getElementById('loginEyeIcon'), isPassword);
+        });
+
+        document.getElementById('toggleSignupEye').addEventListener('click', function() {
+            const isPassword = signupPassword.type === 'password';
+            signupPassword.type = isPassword ? 'text' : 'password';
+            setEyeIcon(document.getElementById('signupEyeIcon'), isPassword);
+        });
+
+        function showView(viewName) {
+            activeView = viewName;
+            mainSite.style.display = viewName === 'main' ? 'flex' : 'none';
+            loginPage.style.display = viewName === 'login' ? 'flex' : 'none';
+            signupPage.style.display = viewName === 'signup' ? 'flex' : 'none';
+            closeMobileMenu();
+            hideScrollWarning();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetLoginMessages() {
+            loginError.style.display = 'none';
+            loginInfo.style.display = 'none';
+            forgotRow.style.display = 'none';
+        }
+
+        openLoginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeMobileMenu();
+            if (currentUser) {
+                currentUser = null;
+                clearSession();
+                applyAuthUI();
+                loginForm.reset();
+                resetLoginMessages();
+                return;
+            }
+            loginForm.reset();
+            resetLoginMessages();
+            showView('login');
+        });
+
+        cancelLoginBtn.addEventListener('click', function() {
+            pendingQuizTargetId = null;
+            loginForm.reset();
+            resetLoginMessages();
+            showView('main');
+        });
+
+        goToSignup.addEventListener('click', function() {
+            signupSuccess.style.display = 'none';
+            signupForm.reset();
+            showView('signup');
+        });
+
+        backToLoginBtn.addEventListener('click', function() {
+            resetLoginMessages();
+            showView('login');
+        });
+
+        forgotLink.addEventListener('click', function() {
+            const rawUser = loginUsername.value.trim();
+            const userKey = rawUser.toLowerCase();
+            loginInfo.style.display = 'block';
+            if (userKey && akunTerdaftar[userKey]) {
+                const labelUser = akunTerdaftar[userKey].username || rawUser;
+                loginInfo.textContent = `Akun "${labelUser}" terdaftar. Masukkan password yang benar atau buat akun baru.`;
+            } else if (userKey) {
+                loginInfo.textContent = `Username "${rawUser}" belum terdaftar. Silakan klik Sign up untuk membuat akun.`;
+            } else {
+                loginInfo.textContent = 'Silakan isi kolom username terlebih dahulu, lalu klik forgot.';
+            }
+        });
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const rawUser = loginUsername.value.trim();
+            const userKey = rawUser.toLowerCase();
+            const passVal = loginPassword.value;
+
+            if (akunTerdaftar[userKey] && akunTerdaftar[userKey].password === passVal) {
+                const accountUsername = akunTerdaftar[userKey].username || rawUser;
+                currentUser = {
+                    username: accountUsername,
+                    name: akunTerdaftar[userKey].name || accountUsername
+                };
+                applyAuthUI();
+                loginForm.reset();
+                resetLoginMessages();
+                const targetToRestore = pendingQuizTargetId;
+                pendingQuizTargetId = null;
+                showView('main');
+
+                if (targetToRestore) {
+                    setTimeout(() => {
+                        const targetEl = document.getElementById(targetToRestore) || document.getElementById('quiz-section');
+                        if (targetEl) {
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }, 120);
+                }
+            } else {
+                loginInfo.style.display = 'none';
+                loginError.style.display = 'block';
+                forgotRow.style.display = 'flex';
+            }
+        });
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameVal = signupName.value.trim();
+            const rawUser = signupUsername.value.trim();
+            const userKey = rawUser.toLowerCase();
+            const passVal = signupPassword.value;
+
+            if (akunTerdaftar[userKey]) {
+                signupSuccess.style.display = 'block';
+                signupSuccess.textContent = 'Username sudah terdaftar. Mengarahkan ke halaman Log - In...';
+            } else {
+                akunTerdaftar[userKey] = {
+                    username: rawUser,
+                    name: nameVal || rawUser,
+                    password: passVal
+                };
+                saveAccounts(akunTerdaftar);
+                signupSuccess.style.display = 'block';
+                signupSuccess.textContent = 'Akun berhasil dibuat! Silakan login dengan akun tersebut.';
+            }
+
+            setTimeout(() => {
+                loginUsername.value = rawUser;
+                loginPassword.value = '';
+                resetLoginMessages();
+                loginInfo.style.display = 'block';
+                loginInfo.textContent = 'Akun tersimpan. Masukkan password Anda untuk login.';
+                showView('login');
+            }, 700);
+        });
+
+        /* ================= DATA & LOGIKA KUIS 25 SOAL ================= */
+        const quizQuestions = [
+            { q: 'Kata "Pancasila" berasal dari bahasa...', opts: { A: 'Jawa Kuno', B: 'Melayu', C: 'Sanskerta', D: 'Kawi' }, ans: 'C' },
+            { q: 'Secara harfiah, kata "panca" dalam bahasa Sanskerta berarti...', opts: { A: 'prinsip', B: 'dasar', C: 'aturan', D: 'lima' }, ans: 'D' },
+            { q: 'Kata "sila" dalam bahasa Sanskerta memiliki arti...', opts: { A: 'lima', B: 'prinsip atau dasar', C: 'negara', D: 'hukum' }, ans: 'B' },
+            { q: 'Secara harfiah, pengertian Pancasila adalah...', opts: { A: 'lima negara', B: 'lima prinsip', C: 'lima hukum', D: 'lima aturan' }, ans: 'B' },
+            { q: 'Pancasila pertama kali dinyatakan dalam dokumen Piagam Jakarta pada tanggal...', opts: { A: '1 Juni 1945', B: '22 Juni 1945', C: '17 Agustus 1945', D: '18 Agustus 1945' }, ans: 'B' },
+            { q: 'Pancasila kemudian resmi dijadikan dasar negara Indonesia yang tercantum dalam...', opts: { A: 'Batang Tubuh UUD 1945', B: 'Penjelasan UUD 1945', C: 'Pembukaan UUD 1945', D: 'Dekrit Presiden 1959' }, ans: 'C' },
+            { q: 'Sebelum ditetapkan sebagai nama lima prinsip dasar negara, istilah Pancasila sudah dikenal dalam...', opts: { A: 'kitab hukum Belanda', B: 'khazanah pustaka lama Nusantara', C: 'perjanjian internasional', D: 'pidato kemerdekaan Jepang' }, ans: 'B' },
+            { q: 'Kedudukan Pancasila sebagai sumber dari segala sumber hukum dan pedoman penyelenggaraan negara merupakan fungsi Pancasila sebagai...', opts: { A: 'pandangan hidup bangsa', B: 'ideologi negara', C: 'dasar negara', D: 'kepribadian bangsa' }, ans: 'C' },
+            { q: 'Kedudukan Pancasila yang memuat nilai-nilai luhur, cita-cita, dan arah bersama dalam kehidupan berbangsa dan bernegara disebut sebagai...', opts: { A: 'dasar negara', B: 'ideologi negara', C: 'sumber hukum', D: 'pandangan hidup bangsa' }, ans: 'B' },
+            { q: 'Pancasila menjadi pegangan moral dan sikap sehari-hari masyarakat Indonesia merupakan perannya sebagai...', opts: { A: 'pandangan hidup bangsa', B: 'dasar negara', C: 'ideologi terbuka', D: 'hukum dasar' }, ans: 'A' },
+            { q: 'Nilai-nilai dalam Pancasila menuntun warga negara untuk menyelesaikan masalah secara...', opts: { A: 'sepihak', B: 'voting ketat', C: 'musyawarah', D: 'hukum pidana' }, ans: 'C' },
+            { q: 'Pengakuan adanya Tuhan Yang Maha Esa serta kebebasan beribadah sesuai agama dan kepercayaan masing-masing merupakan makna dari sila ke-...', opts: { A: '1', B: '2', C: '3', D: '4' }, ans: 'A' },
+            { q: 'Menghormati teman yang sedang beribadah dan menjaga kerukunan antarumat beragama adalah contoh penerapan sila...', opts: { A: 'Kemanusiaan yang Adil dan Beradab', B: 'Ketuhanan Yang Maha Esa', C: 'Persatuan Indonesia', D: 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' }, ans: 'B' },
+            { q: 'Menjunjung tinggi harkat dan martabat manusia serta persamaan hak dan kewajiban adalah makna dari sila...', opts: { A: 'Ketuhanan Yang Maha Esa', B: 'Kemanusiaan yang Adil dan Beradab', C: 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan', D: 'Persatuan Indonesia' }, ans: 'B' },
+            { q: 'Membantu sesama yang kesulitan, bersikap sopan, dan tidak semena-mena merupakan contoh penerapan sila ke-...', opts: { A: '1', B: '2', C: '3', D: '5' }, ans: 'B' },
+            { q: 'Mengutamakan persatuan, kesatuan, dan kepentingan bangsa serta negara di atas kepentingan pribadi atau golongan adalah makna dari sila...', opts: { A: 'Ketuhanan Yang Maha Esa', B: 'Kemanusiaan yang Adil dan Beradab', C: 'Persatuan Indonesia', D: 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' }, ans: 'C' },
+            { q: 'Bekerja sama dalam tugas kelompok tanpa membeda-bedakan latar belakang adalah contoh penerapan sila ke-...', opts: { A: '1', B: '2', C: '3', D: '4' }, ans: 'C' },
+            { q: 'Mengutamakan musyawarah untuk mufakat dalam mengambil keputusan bersama merupakan makna dari sila...', opts: { A: 'Ketuhanan Yang Maha Esa', B: 'Persatuan Indonesia', C: 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan', D: 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' }, ans: 'C' },
+            { q: 'Berdiskusi saat mengambil keputusan kelompok dan melaksanakan hasil musyawarah bersama merupakan contoh penerapan sila ke-...', opts: { A: '2', B: '3', C: '4', D: '5' }, ans: 'C' },
+            { q: 'Mewujudkan keadilan dan kesejahteraan secara merata, mengembangkan sikap gotong royong, serta tidak bersikap boros adalah makna dari sila...', opts: { A: 'Kemanusiaan yang Adil dan Beradab', B: 'Persatuan Indonesia', C: 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan', D: 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' }, ans: 'D' },
+            { q: 'Bersikap adil kepada semua orang, bergotong royong, dan menggunakan fasilitas bersama dengan penuh tanggung jawab adalah contoh penerapan sila ke-...', opts: { A: '2', B: '3', C: '4', D: '5' }, ans: 'D' },
+            { q: 'Pemerintah pendudukan Jepang membentuk BPUPKI pada tanggal...', opts: { A: '29 April 1945', B: '29 Mei 1945', C: '1 Juni 1945', D: '22 Juni 1945' }, ans: 'A' },
+            { q: 'Nama lain dari BPUPKI dalam bahasa Jepang adalah...', opts: { A: 'Dokuritsu Junbi Inkai', B: 'Dokuritsu Junbi Chōsakai', C: 'Jawa Hokokai', D: 'Putera' }, ans: 'B' },
+            { q: 'Tokoh yang menjabat sebagai ketua BPUPKI adalah...', opts: { A: 'Ir. Soekarno', B: 'Drs. Mohammad Hatta', C: 'Dr. K.R.T. Radjiman Wedyodiningrat', D: 'Mr. Mohammad Yamin' }, ans: 'C' },
+            { q: 'Sidang pertama BPUPKI dilaksanakan pada tanggal...', opts: { A: '29 April – 1 Mei 1945', B: '29 Mei – 1 Juni 1945', C: '10 – 17 Juli 1945', D: '18 – 22 Agustus 1945' }, ans: 'B' }
+        ];
+
+        const quizListEl = document.getElementById('quizList');
+        const quizForm = document.getElementById('quizForm');
+        const quizProgressText = document.getElementById('quizProgressText');
+        const quizProgressFill = document.getElementById('quizProgressFill');
+        const quizSubmitSummary = document.getElementById('quizSubmitSummary');
+        const quizWarningBox = document.getElementById('quizWarningBox');
+        const quizWarningTitle = document.getElementById('quizWarningTitle');
+        const quizWarningDesc = document.getElementById('quizWarningDesc');
+        const goToFirstUnansweredBtn = document.getElementById('goToFirstUnansweredBtn');
+        const forceSubmitQuizBtn = document.getElementById('forceSubmitQuizBtn');
+        const jumpUnansweredTopBtn = document.getElementById('jumpUnansweredTopBtn');
+        const resetQuizBtn = document.getElementById('resetQuizBtn');
+        const quizResultCard = document.getElementById('quizResultCard');
+        const resultScoreNumber = document.getElementById('resultScoreNumber');
+        const resultGradeBadge = document.getElementById('resultGradeBadge');
+        const resultMessage = document.getElementById('resultMessage');
+        const resultCorrectCount = document.getElementById('resultCorrectCount');
+        const resultWrongCount = document.getElementById('resultWrongCount');
+        const resultUnansweredCount = document.getElementById('resultUnansweredCount');
+        const resultMetaText = document.getElementById('resultMetaText');
+        const retakeQuizBtn = document.getElementById('retakeQuizBtn');
+        const backToTopQuizBtn = document.getElementById('backToTopQuizBtn');
+
+        function renderQuizQuestions() {
+            const fragment = document.createDocumentFragment();
+            const letters = ['A', 'B', 'C', 'D'];
+
+            quizQuestions.forEach((item, index) => {
+                const qNum = index + 1;
+                const card = document.createElement('article');
+                card.className = 'quiz-question-card';
+                card.id = `quizCard-${qNum}`;
+                card.dataset.qIndex = String(index);
+
+                const header = document.createElement('div');
+                header.className = 'quiz-q-header';
+
+                const numSpan = document.createElement('span');
+                numSpan.className = 'quiz-q-num';
+                numSpan.textContent = `${qNum}.`;
+
+                const textSpan = document.createElement('div');
+                textSpan.className = 'quiz-q-text';
+                textSpan.textContent = item.q;
+
+                header.appendChild(numSpan);
+                header.appendChild(textSpan);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'quiz-options';
+
+                letters.forEach((letter) => {
+                    const label = document.createElement('label');
+                    label.className = 'quiz-option-label';
+                    label.htmlFor = `q${qNum}_${letter}`;
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q_${qNum}`;
+                    radio.id = `q${qNum}_${letter}`;
+                    radio.value = letter;
+
+                    radio.addEventListener('click', function(e) {
+                        if (!currentUser) {
+                            e.preventDefault();
+                            showScrollWarning(card.id);
+                        }
+                    });
+
+                    radio.addEventListener('change', function() {
+                        if (!currentUser) {
+                            radio.checked = false;
+                            showScrollWarning(card.id);
+                            return;
+                        }
+                        optionsDiv.querySelectorAll('.quiz-option-label').forEach((lbl) => {
+                            lbl.classList.remove('selected');
+                        });
+                        label.classList.add('selected');
+                        card.classList.remove('unanswered-highlight');
+                        updateQuizProgress();
+                    });
+
+                    const optContent = document.createElement('span');
+                    optContent.textContent = `${letter}. ${item.opts[letter]}`;
+
+                    label.appendChild(radio);
+                    label.appendChild(optContent);
+                    optionsDiv.appendChild(label);
+                });
+
+                card.appendChild(header);
+                card.appendChild(optionsDiv);
+                fragment.appendChild(card);
+            });
+
+            quizListEl.appendChild(fragment);
+            updateQuizProgress();
+        }
+
+        function getUnansweredQuestionNumbers() {
+            const unanswered = [];
+            for (let i = 1; i <= quizQuestions.length; i++) {
+                const checked = quizForm.querySelector(`input[name="q_${i}"]:checked`);
+                if (!checked) {
+                    unanswered.push(i);
+                }
+            }
+            return unanswered;
+        }
+
+        function updateQuizProgress() {
+            const total = quizQuestions.length;
+            const unanswered = getUnansweredQuestionNumbers();
+            const answeredCount = total - unanswered.length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            quizProgressText.textContent = `Terjawab: ${answeredCount} / ${total} soal`;
+            quizProgressFill.style.width = `${pct}%`;
+
+            if (unanswered.length === 0) {
+                quizSubmitSummary.innerHTML = 'Semua dari <strong>25 soal</strong> sudah dijawab. Siap melihat hasilmu!';
+            } else {
+                quizSubmitSummary.innerHTML = `Masih ada <strong>${unanswered.length} soal</strong> yang belum dijawab dari <strong>${total} soal</strong>.`;
+            }
+        }
+
+        function scrollToQuestion(qNum) {
+            const targetCard = document.getElementById(`quizCard-${qNum}`);
+            if (targetCard) {
+                targetCard.classList.add('unanswered-highlight');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function clearUnansweredHighlights() {
+            document.querySelectorAll('.quiz-question-card.unanswered-highlight').forEach((el) => {
+                el.classList.remove('unanswered-highlight');
+            });
+        }
+
+        jumpUnansweredTopBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                showScrollWarning('quiz-section');
+                return;
+            }
+            const unanswered = getUnansweredQuestionNumbers();
+            if (unanswered.length === 0) {
+                quizWarningBox.classList.add('show');
+                quizWarningTitle.textContent = 'Semua Soal Sudah Terjawab!';
+                quizWarningDesc.textContent = 'Seluruh 25 soal sudah kamu isi. Silakan klik "Kumpulkan Kuis" di bagian bawah untuk melihat nilai.';
+                goToFirstUnansweredBtn.style.display = 'none';
+                forceSubmitQuizBtn.style.display = 'none';
+                return;
+            }
+            goToFirstUnansweredBtn.style.display = 'inline-block';
+            forceSubmitQuizBtn.style.display = 'inline-block';
+            clearUnansweredHighlights();
+            unanswered.forEach((num) => {
+                const card = document.getElementById(`quizCard-${num}`);
+                if (card) card.classList.add('unanswered-highlight');
+            });
+            scrollToQuestion(unanswered[0]);
+        });
+
+        goToFirstUnansweredBtn.addEventListener('click', function() {
+            const unanswered = getUnansweredQuestionNumbers();
+            if (unanswered.length > 0) {
+                scrollToQuestion(unanswered[0]);
+            }
+        });
+
+        function getScoreFeedback(score) {
+            if (score <= 59) {
+                return {
+                    category: 'Kurang Baik',
+                    badgeClass: 'grade-kurang',
+                    message: 'Jangan berkecil hati! Hasil ini menjadi titik awal untuk belajar lebih dalam lagi. Baca kembali materi sejarah, pasal-pasal UUD 1945, serta makna dan penerapan sila Pancasila, lalu coba kerjakan kembali—kamu pasti bisa meningkat!'
+                };
+            }
+            if (score <= 79) {
+                return {
+                    category: 'Cukup Baik',
+                    badgeClass: 'grade-cukup',
+                    message: 'Usaha yang cukup baik! Pemahaman dasar tentang Pancasila sudah mulai terbentuk. Sedikit latihan lagi pada detail sejarah, tokoh perumusan, dan pasal-pasal terkait akan membuat nilaimu jauh lebih mantap.'
+                };
+            }
+            if (score <= 89) {
+                return {
+                    category: 'Baik',
+                    badgeClass: 'grade-baik',
+                    message: 'Bagus sekali! Kamu sudah memahami sebagian besar materi Pancasila dengan baik. Teruskan semangat belajarmu dan amalkan nilai-nilai Pancasila dalam kehidupan sehari-hari.'
+                };
+            }
+            return {
+                category: 'Sangat Baik',
+                badgeClass: 'grade-sangat-baik',
+                message: 'Luar biasa, sangat baik! Penguasaanmu terhadap materi, sejarah, landasan hukum, dan penerapan nilai-nilai Pancasila sangat mengesankan. Jadilah teladan dalam menjaga persatuan dan keadilan di lingkungan sekitarmu!'
+            };
+        }
+
+        function evaluateAndShowResult() {
+            clearUnansweredHighlights();
+            quizWarningBox.classList.remove('show');
+
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const qNum = i + 1;
+                const selected = quizForm.querySelector(`input[name="q_${qNum}"]:checked`);
+                if (!selected) {
+                    unanswered++;
+                } else if (selected.value === quizQuestions[i].ans) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            }
+
+            const totalQuestions = quizQuestions.length;
+            const score = Math.round((correct / totalQuestions) * 100);
+            const feedback = getScoreFeedback(score);
+
+            resultScoreNumber.textContent = String(score);
+            resultGradeBadge.textContent = `Kategori: ${feedback.category}`;
+            resultGradeBadge.className = `result-grade-badge ${feedback.badgeClass}`;
+            resultMessage.textContent = feedback.message;
+            resultCorrectCount.textContent = String(correct);
+            resultWrongCount.textContent = String(wrong);
+            resultUnansweredCount.textContent = String(unanswered);
+            resultMetaText.textContent = currentUser
+                ? `Peserta: ${currentUser.username} • Total ${totalQuestions} soal (tanpa batas waktu)`
+                : `Total ${totalQuestions} soal (tanpa batas waktu)`;
+
+            quizResultCard.classList.add('show');
+            quizResultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        quizForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showScrollWarning('quiz-section');
+                return;
+            }
+            const unanswered = getUnansweredQuestionNumbers();
+
+            if (unanswered.length > 0) {
+                clearUnansweredHighlights();
+                unanswered.forEach((num) => {
+                    const card = document.getElementById(`quizCard-${num}`);
+                    if (card) card.classList.add('unanswered-highlight');
+                });
+
+                goToFirstUnansweredBtn.style.display = 'inline-block';
+                forceSubmitQuizBtn.style.display = 'inline-block';
+                quizWarningTitle.textContent = `Peringatan: Ada ${unanswered.length} Soal yang Belum Dikerjakan!`;
+                quizWarningDesc.textContent = `Nomor soal yang belum dijawab: ${unanswered.join(', ')}. Kamu bisa melengkapinya terlebih dahulu atau tetap mengumpulkan kuis sekarang.`;
+                quizWarningBox.classList.add('show');
+                quizWarningBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            evaluateAndShowResult();
+        });
+
+        forceSubmitQuizBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                showScrollWarning('quiz-section');
+                return;
+            }
+            evaluateAndShowResult();
+        });
+
+        function resetAllQuizAnswers() {
+            quizForm.reset();
+            quizForm.querySelectorAll('.quiz-option-label.selected').forEach((lbl) => {
+                lbl.classList.remove('selected');
+            });
+            clearUnansweredHighlights();
+            quizWarningBox.classList.remove('show');
+            quizResultCard.classList.remove('show');
+            updateQuizProgress();
+        }
+
+        resetQuizBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                showScrollWarning('quiz-section');
+                return;
+            }
+            resetAllQuizAnswers();
+        });
+
+        retakeQuizBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                showScrollWarning('quiz-section');
+                return;
+            }
+            resetAllQuizAnswers();
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        backToTopQuizBtn.addEventListener('click', function() {
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        const WEB3FORMS_ACCESS_KEY = 'TEMPEL_ACCESS_KEY_WEB3FORMS_KAMU';
+
+        const suggestionForm = document.getElementById('suggestionForm');
+        const suggestionSubmitBtn = document.getElementById('suggestionSubmitBtn');
+        const suggestionFeedback = document.getElementById('suggestionFeedback');
+
+        suggestionForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const nama = document.getElementById('suggestionName').value.trim();
+            const kritikan = document.getElementById('suggestionMessage').value.trim();
+            const pesanFormat = `Haloo! Ada notifikasi nih\nNama: "${nama}"\nKritikan:\n"${kritikan}"`;
+
+            suggestionSubmitBtn.disabled = true;
+            suggestionFeedback.classList.remove('error');
+            suggestionFeedback.textContent = 'Mengirim kritik dan saran...';
+
+            try {
+                const apiRes = await fetch('/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama, kritikan })
+                });
+
+                const apiData = await apiRes.json().catch(() => ({}));
+                if (apiRes.ok && apiData.ok) {
+                    suggestionFeedback.textContent = 'Berhasil dikirim. Terima kasih atas kritikan/saran dari anda';
+                    suggestionForm.reset();
+                    suggestionSubmitBtn.disabled = false;
+                    return;
+                }
+            } catch (_) {
+                // Fallback ke Web3Forms langsung jika di jaringan lokal statis tanpa /api/feedback
+            }
+
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_ACCESS_KEY,
+                        subject: `Notifikasi Kritik & Saran - ${nama}`,
+                        from_name: nama,
+                        message: pesanFormat
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    suggestionFeedback.classList.remove('error');
+                    suggestionFeedback.textContent = 'Berhasil dikirim. Terima kasih atas kritikan/saran dari anda';
+                    suggestionForm.reset();
+                } else {
+                    suggestionFeedback.classList.add('error');
+                    suggestionFeedback.textContent = data.message || 'Gagal mengirim kritik dan saran.';
+                }
+            } catch (err) {
+                suggestionFeedback.classList.add('error');
+                suggestionFeedback.textContent = 'Gagal mengirim kritik dan saran. Periksa koneksi internet Anda.';
+            }
+
+            suggestionSubmitBtn.disabled = false;
+        });
+
+        applyAuthUI();
+        renderQuizQuestions();
+    </script>
+
+</body>
+</html>
